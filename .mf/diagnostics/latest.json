@@ -1,0 +1,10 @@
+{
+  "latestErrorEvent": {
+    "code": "TYPE-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"C:\\\\nvm4w\\\\nodejs\\\\node.exe C:\\\\Users\\\\Павел\\\\Documents\\\\projects\\\\ui-bundle-vite\\\\node_modules\\\\typescript\\\\bin\\\\tsc --project C:\\\\Users\\\\Павел\\\\Documents\\\\projects\\\\ui-bundle-vite\\\\node_modules\\\\.federation\\\\tsconfig.6980f7cd8b068cefa22e5f568b2f9d82.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "args": {
+      "cmd": "C:\\nvm4w\\nodejs\\node.exe C:\\Users\\Павел\\Documents\\projects\\ui-bundle-vite\\node_modules\\typescript\\bin\\tsc --project C:\\Users\\Павел\\Documents\\projects\\ui-bundle-vite\\node_modules\\.federation\\tsconfig.6980f7cd8b068cefa22e5f568b2f9d82.json"
+    },
+    "timestamp": 1786363021509
+  }
+}

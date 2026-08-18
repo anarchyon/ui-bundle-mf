@@ -1,0 +1,604 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-uib-primary-900: #0d47a1;
+  --color-uib-primary-800: #1565c0;
+  --color-uib-primary-700: #1976d2;
+  --color-uib-primary-600: #1e88e5;
+  --color-uib-primary-500: #2196f3;
+  --color-uib-primary-400: #42a5f5;
+  --color-uib-primary-300: #64b5f6;
+  --color-uib-primary-200: #90caf9;
+  --color-uib-primary-100: #bbdefb;
+  --color-uib-primary-50: #e3f2fd;
+
+  --color-uib-secondary-900: #00831f;
+  --color-uib-secondary-800: #00a734;
+  --color-uib-secondary-700: #12bb3e;
+  --color-uib-secondary-600: #3ad149;
+  --color-uib-secondary-500: #4de252;
+  --color-uib-secondary-400: #70e86e;
+  --color-uib-secondary-300: #8fed8a;
+  --color-uib-secondary-200: #b2f3ad;
+  --color-uib-secondary-100: #d1f8ce;
+  --color-uib-secondary-50: #edfdeb;
+
+  --color-uib-red-900: #9d0018;
+  --color-uib-red-800: #b00020;
+  --color-uib-red-700: #bf152c;
+  --color-uib-red-600: #cc1d33;
+  --color-uib-red-500: #de2839;
+  --color-uib-red-400: #ed323b;
+  --color-uib-red-300: #e84853;
+  --color-uib-red-200: #de6c74;
+  --color-uib-red-100: #ea959b;
+  --color-uib-red-50: #fbcad2;
+
+  --color-uib-gray-900: #212121;
+  --color-uib-gray-800: #424242;
+  --color-uib-gray-700: #616161;
+  --color-uib-gray-600: #757575;
+  --color-uib-gray-500: #9e9e9e;
+  --color-uib-gray-400: #bdbdbd;
+  --color-uib-gray-300: #e0e0e0;
+  --color-uib-gray-200: #eeeeee;
+  --color-uib-gray-100: #f5f5f5;
+  --color-uib-gray-50: #fafafa;
+
+  --color-uib-bg: #ffffff;
+  --color-uib-surface: #ffffff;
+  --color-uib-error: var(--color-uib-red-800);
+  --color-uib-error-hover: var(--color-uib-red-600);
+  --color-uib-error-shadow: var(--color-uib-red-900);
+  --color-uib-gray: var(--color-uib-gray-500);
+  --color-uib-gray-hover: var(--color-uib-gray-400);
+  --color-uib-gray-shadow: var(--color-uib-gray-600);
+  --color-uib-primary: var(--color-uib-primary-800);
+  --color-uib-primary-hover: var(--color-uib-primary-600);
+  --color-uib-primary-shadow: var(--color-uib-primary-900);
+  --color-uib-secondary: var(--color-uib-secondary-800);
+  --color-uib-secondary-hover: var(--color-uib-secondary-600);
+  --color-uib-secondary-shadow: var(--color-uib-secondary-900);
+
+  --color-uib-on-primary: #ffffff;
+  --color-uib-on-secondary: #ffffff;
+  --color-uib-on-error: #ffffff;
+  --color-uib-on-gray: #ffffff;
+  --color-uib-on-primary-variant: #e0e0e0;
+  --color-uib-on-secondary-variant: #e0e0e0;
+  --color-uib-on-error-variant: #e0e0e0;
+  --color-uib-on-bg: #000000;
+  --color-uib-on-surface: #000000;
+}
+
+:root {
+  --size-unit: 12px;
+
+  @media (min-width: 768px) {
+    --size-unit: 14px;
+  }
+
+  @media (min-width: 1024px) {
+    --size-unit: 16px;
+  }
+  @media (min-width: 1280px) {
+    --size-unit: 18px;
+  }
+}
+
+*:not(.hidden-scrollbar) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-uib-primary) var(--color-uib-surface);
+}
+
+/*
+  Стили по шаблону: 
+  - размеры элементов
+  - размер шрифта
+  - паддинги
+  - радиусы границы
+  - цвет фона
+    - цвета фона
+    - цвета фона при наведении
+    - цвета фона при активации / фокусе
+  - граница
+  - цвет текста
+
+  внутри разделение по группам элементов (кнопки, поля, радио)
+  группы элементов:
+    button: кнопка
+    field: инпут, селект, комбобокс
+    radio: радио, чекбокс
+    menu: выпадающие списки
+    option: элемент выпадающего списка, строка таблицы
+*/
+
+/* высоты элементов
+  button, field */
+.uib-sm {
+  height: calc(1.5 * var(--size-unit));
+}
+.uib-md {
+  height: calc(2 * var(--size-unit));
+}
+.uib-lg {
+  height: calc(2.5 * var(--size-unit));
+}
+.uib-xl {
+  height: calc(3 * var(--size-unit));
+}
+/* option */
+.uib-option-sm {
+  height: calc(1 * var(--size-unit));
+}
+.uib-option-md {
+  height: calc(1.5 * var(--size-unit));
+}
+.uib-option-lg {
+  height: calc(2 * var(--size-unit));
+}
+.uib-option-xl {
+  height: calc(2.5 * var(--size-unit));
+}
+
+/* размер шрифта */
+.uib-sm,
+.uib-option-sm {
+  font-size: calc(0.6 * var(--size-unit));
+}
+.uib-md,
+.uib-option-md {
+  font-size: calc(0.7 * var(--size-unit));
+}
+.uib-lg,
+.uib-option-lg {
+  font-size: calc(0.9 * var(--size-unit));
+}
+.uib-xl,
+.uib-option-xl {
+  font-size: calc(1.2 * var(--size-unit));
+}
+
+/* размеры иконок */
+.uib-icon-sm {
+  width: calc(1.2 * var(--size-unit));
+  height: calc(1.2 * var(--size-unit));
+}
+.uib-icon-md {
+  width: calc(1.6 * var(--size-unit));
+  height: calc(1.6 * var(--size-unit));
+}
+.uib-icon-lg {
+  width: calc(2 * var(--size-unit));
+  height: calc(2 * var(--size-unit));
+}
+.uib-icon-xl {
+  width: calc(1.9 * var(--size-unit));
+  height: calc(1.9 * var(--size-unit));
+}
+
+/* паддинги */
+/* button */
+.uib-button.uib-sm.uib-padding,
+.uib-button.uib-sm > .uib-padding {
+  padding-inline: calc(1.2 * var(--size-unit));
+}
+.uib-button.uib-md.uib-padding,
+.uib-button.uib-md > .uib-padding {
+  padding-inline: calc(1.6 * var(--size-unit));
+}
+.uib-button.uib-lg.uib-padding,
+.uib-button.uib-lg > .uib-padding {
+  padding-inline: calc(2 * var(--size-unit));
+}
+.uib-button.uib-xl.uib-padding,
+.uib-button.uib-xl > .uib-padding {
+  padding-inline: calc(2.4 * var(--size-unit));
+}
+/* field, menu */
+.uib-field.uib-sm.uib-padding,
+.uib-field.uib-sm > .uib-padding,
+.uib-option-sm.uib-padding {
+  padding-inline: calc(0.2 * var(--size-unit));
+}
+.uib-field.uib-md.uib-padding,
+.uib-field.uib-md > .uib-padding,
+.uib-option-md.uib-padding {
+  padding-inline: calc(0.4 * var(--size-unit));
+}
+.uib-field.uib-lg.uib-padding,
+.uib-field.uib-lg > .uib-padding,
+.uib-option-lg.uib-padding {
+  padding-inline: calc(0.6 * var(--size-unit));
+}
+.uib-field.uib-xl.uib-padding,
+.uib-field.uib-xl > .uib-padding,
+.uib-option-xl.uib-padding {
+  padding-inline: calc(0.8 * var(--size-unit));
+}
+.uib-menu-sm.uib-menu {
+  padding: calc(0.2 * var(--size-unit));
+}
+.uib-menu-md.uib-menu {
+  padding: calc(0.4 * var(--size-unit));
+}
+.uib-menu-lg.uib-menu {
+  padding: calc(0.6 * var(--size-unit));
+}
+.uib-menu-xl.uib-menu {
+  padding: calc(0.8 * var(--size-unit));
+}
+
+/* радиусы границы
+  button, field */
+.uib-rounded:is(.uib-solid, .uib-outline):is(.uib-sm, .uib-menu-sm) {
+  border-radius: calc(1.5 * 0.1 * var(--size-unit));
+}
+.uib-rounded:is(.uib-solid, .uib-outline):is(.uib-md, .uib-menu-md) {
+  border-radius: calc(2 * 0.1 * var(--size-unit));
+}
+.uib-rounded:is(.uib-solid, .uib-outline):is(.uib-lg, .uib-menu-lg) {
+  border-radius: calc(2.5 * 0.1 * var(--size-unit));
+}
+.uib-rounded:is(.uib-solid, .uib-outline):is(.uib-xl, .uib-menu-xl) {
+  border-radius: calc(3 * 0.1 * var(--size-unit));
+}
+
+/* цвета фона */
+/* button */
+.uib-button.uib-solid.uib-primary {
+  background-color: var(--color-uib-primary);
+}
+.uib-button.uib-solid.uib-secondary {
+  background-color: var(--color-uib-secondary);
+}
+.uib-button.uib-solid.uib-danger {
+  background-color: var(--color-uib-error);
+}
+.uib-button.uib-solid.uib-gray {
+  background-color: var(--color-uib-gray);
+}
+.uib-button:is(.uib-flat, .uib-outline, .uib-ghost) {
+  background-color: transparent;
+}
+/* button hover */
+.uib-button:is(
+  .uib-solid:is(:hover, :focus-visible),
+  .uib-outline:is(:hover, :focus-visible)
+) {
+  transform: translate(-1px, -1px);
+}
+.uib-button:is(
+  .uib-primary:is(
+    .uib-solid:is(:hover, :focus-visible),
+    .uib-outline:is(:hover, :focus-visible)
+  )
+) {
+  box-shadow: 1px 1px 1px var(--color-uib-primary-shadow);
+}
+.uib-button:is(
+  .uib-secondary:is(
+    .uib-solid:is(:hover, :focus-visible),
+    .uib-outline:is(:hover, :focus-visible)
+  )
+) {
+  box-shadow: 1px 1px 1px var(--color-uib-secondary-shadow);
+}
+.uib-button:is(
+  .uib-danger:is(
+    .uib-solid:is(:hover, :focus-visible),
+    .uib-outline:is(:hover, :focus-visible)
+  )
+) {
+  box-shadow: 1px 1px 1px var(--color-uib-error-shadow);
+}
+.uib-button:is(
+  .uib-gray:is(
+    .uib-solid:is(:hover, :focus-visible),
+    .uib-outline:is(:hover, :focus-visible)
+  )
+) {
+  box-shadow: 1px 1px 1px var(--color-uib-gray-shadow);
+}
+.uib-button.uib-primary:is(:hover, :focus-visible):not(.uib-outline) {
+  background-color: var(--color-uib-primary-hover);
+}
+.uib-button.uib-secondary:is(:hover, :focus-visible):not(.uib-outline) {
+  background-color: var(--color-uib-secondary-hover);
+}
+.uib-button.uib-danger:is(:hover, :focus-visible):not(.uib-outline) {
+  background-color: var(--color-uib-error-hover);
+}
+.uib-button.uib-gray:is(:hover, :focus-visible):not(.uib-outline) {
+  background-color: var(--color-uib-gray-hover);
+}
+/* button active */
+.uib-button.uib-solid:is(
+    .uib-primary,
+    .uib-secondary,
+    .uib-danger,
+    .uib-gray
+  ):active,
+.uib-button.uib-outline:is(
+    .uib-primary,
+    .uib-secondary,
+    .uib-danger,
+    .uib-gray
+  ):active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+.uib-button:is(.uib-flat, .uib-ghost):active {
+  transform: scale(0.98, 0.98);
+}
+
+/* field, menu */
+.uib-menu.uib-primary {
+  box-shadow: 2px 2px 6px -1px var(--color-uib-primary-shadow);
+}
+.uib-menu.uib-secondary {
+  box-shadow: 2px 2px 6px -1px var(--color-uib-secondary-shadow);
+}
+.uib-menu.uib-gray {
+  box-shadow: 2px 2px 6px -1px var(--color-uib-gray-shadow);
+}
+.uib-menu.uib-danger {
+  box-shadow: 2px 2px 6px -1px var(--color-uib-danger-shadow);
+}
+
+.uib-solid.uib-primary:is(.uib-field, .uib-menu) {
+  background-color: var(--color-uib-primary-50);
+}
+.uib-solid.uib-secondary:is(.uib-field, .uib-menu) {
+  background-color: var(--color-uib-secondary-50);
+}
+.uib-solid.uib-danger:is(.uib-field, .uib-menu) {
+  background-color: var(--color-uib-red-50);
+}
+.uib-solid.uib-gray:is(.uib-field, .uib-menu) {
+  background-color: var(--color-uib-gray-50);
+}
+.uib-field:is(.uib-flat, .uib-outline, .uib-ghost) {
+  background-color: transparent;
+}
+/* field hover */
+.uib-field.uib-primary:hover:not(.uib-outline, .uib-flat) {
+  background-color: var(--color-uib-primary-100);
+}
+.uib-field.uib-secondary:hover:not(.uib-outline, .uib-flat) {
+  background-color: var(--color-uib-secondary-100);
+}
+.uib-field.uib-danger:hover:not(.uib-outline, .uib-flat) {
+  background-color: var(--color-uib-error-100);
+}
+.uib-field.uib-gray:hover:not(.uib-outline, .uib-flat) {
+  background-color: var(--color-uib-gray-100);
+}
+/* field focus */
+.uib-field.uib-ghost.uib-primary:is(:has(:focus), :focus) {
+  background-color: var(--color-uib-primary-50);
+}
+.uib-field.uib-ghost.uib-secondary:is(:has(:focus), :focus) {
+  background-color: var(--color-uib-secondary-50);
+}
+.uib-field.uib-ghost.uib-danger:is(:has(:focus), :focus) {
+  background-color: var(--color-uib-red-50);
+}
+.uib-field.uib-ghost.uib-gray:is(:has(:focus), :focus) {
+  background-color: var(--color-uib-gray-50);
+}
+/* option */
+.uib-option {
+  background-color: transparent;
+}
+.uib-option.uib-primary:is(
+    :hover,
+    [data-focus],
+    [data-selected]:not(.uib-transparent)
+  ) {
+  background-color: var(--color-uib-primary-100);
+}
+.uib-option.uib-secondary:is(
+    :hover,
+    [data-focus],
+    [data-selected]:not(.uib-transparent)
+  ) {
+  background-color: var(--color-uib-secondary-100);
+}
+.uib-option.uib-gray:is(
+    :hover,
+    [data-focus],
+    [data-selected]:not(.uib-transparent)
+  ) {
+  background-color: var(--color-uib-gray-100);
+}
+.uib-option.uib-danger:is(
+    :hover,
+    [data-focus],
+    [data-selected]:not(.uib-transparent)
+  ) {
+  background-color: var(--color-uib-danger-100);
+}
+.uib-transparent {
+  background-color: transparent;
+}
+
+/* границы */
+/* button */
+.uib-button.uib-outline.uib-primary {
+  border: 1px solid var(--color-uib-primary);
+}
+.uib-button.uib-outline.uib-secondary {
+  border: 1px solid var(--color-uib-secondary);
+}
+.uib-button.uib-outline.uib-danger {
+  border: 1px solid var(--color-uib-error);
+}
+.uib-button.uib-outline.uib-gray {
+  border: 1px solid var(--color-uib-gray);
+}
+.uib-button.uib-flat.uib-primary > .uib-flat-border {
+  border-bottom: 2px solid var(--color-uib-primary);
+}
+.uib-button.uib-flat.uib-secondary > .uib-flat-border {
+  border-bottom: 2px solid var(--color-uib-secondary);
+}
+.uib-button.uib-flat.uib-danger > .uib-flat-border {
+  border-bottom: 2px solid var(--color-uib-error);
+}
+.uib-button.uib-flat.uib-gray {
+  border-bottom: 2px solid var(--color-uib-gray);
+}
+/* field */
+.uib-field.uib-solid:is(.uib-primary, .uib-secondary, .uib-danger, .uib-gray) {
+  border: 1px solid transparent;
+}
+.uib-field.uib-outline.uib-primary {
+  border: 1px solid var(--color-uib-primary-100);
+}
+.uib-field.uib-outline.uib-secondary {
+  border: 1px solid var(--color-uib-secondary-100);
+}
+.uib-field.uib-outline.uib-danger {
+  border: 1px solid var(--color-uib-red-100);
+}
+.uib-field.uib-outline.uib-gray {
+  border: 1px solid var(--color-uib-gray-100);
+}
+.uib-field.uib-flat.uib-primary > .uib-flat-border {
+  border-bottom: 2px solid var(--color-uib-primary-100);
+}
+.uib-field.uib-flat.uib-secondary > .uib-flat-border {
+  border-bottom: 2px solid var(--color-uib-secondary-100);
+}
+.uib-field.uib-flat.uib-danger > .uib-flat-border {
+  border-bottom: 2px solid var(--color-uib-red-100);
+}
+.uib-field.uib-flat.uib-gray > .uib-flat-border {
+  border-bottom: 2px solid var(--color-uib-gray-100);
+}
+/* field hover */
+.uib-field.uib-outline.uib-primary:hover {
+  border-color: var(--color-uib-primary-300);
+}
+.uib-field.uib-outline.uib-secondary:hover {
+  border-color: var(--color-uib-secondary-300);
+}
+.uib-field.uib-outline.uib-danger:hover {
+  border-color: var(--color-uib-red-300);
+}
+.uib-field.uib-outline.uib-gray:hover {
+  border-color: var(--color-uib-gray-300);
+}
+.uib-field.uib-flat.uib-primary:hover > .uib-flat-border {
+  border-color: var(--color-uib-primary-300);
+}
+.uib-field.uib-flat.uib-secondary:hover > .uib-flat-border {
+  border-color: var(--color-uib-secondary-300);
+}
+.uib-field.uib-flat.uib-danger:hover > .uib-flat-border {
+  border-color: var(--color-uib-error-300);
+}
+.uib-field.uib-flat.uib-gray:hover > .uib-flat-border {
+  border-color: var(--color-uib-gray-300);
+}
+/* field focus */
+.uib-field:is(.uib-outline, .uib-primary).uib-primary:is(:has(:focus), :focus) {
+  border-color: var(--color-uib-primary);
+}
+.uib-field:is(.uib-outline, .uib-primary).uib-secondary:is(
+    :has(:focus),
+    :focus
+  ) {
+  border-color: var(--color-uib-secondary);
+}
+.uib-field:is(.uib-outline, .uib-primary).uib-danger:is(:has(:focus), :focus) {
+  border-color: var(--color-uib-error);
+}
+.uib-field:is(.uib-outline, .uib-primary).uib-gray:is(:has(:focus), :focus) {
+  border-color: var(--color-uib-gray);
+}
+.uib-field.uib-flat.uib-primary:is(:has(:focus), :focus) > .uib-flat-border {
+  border-bottom: 2px solid var(--color-uib-primary);
+}
+.uib-field.uib-flat.uib-secondary:is(:has(:focus), :focus) > .uib-flat-border {
+  border-bottom: 2px solid var(--color-uib-secondary);
+}
+.uib-field.uib-flat.uib-danger:is(:has(:focus), :focus) > .uib-flat-border {
+  border-bottom: 2px solid var(--color-uib-error);
+}
+.uib-field.uib-flat.uib-gray:is(:has(:focus), :focus) > .uib-flat-border {
+  border-bottom: 2px solid var(--color-uib-gray);
+}
+
+/* цвета текста */
+/* button */
+.uib-button:is(.uib-outline, .uib-ghost).uib-primary,
+.uib-button.uib-flat.uib-primary > .uib-flat-border {
+  color: var(--color-uib-primary);
+}
+.uib-button:is(.uib-outline, .uib-ghost).uib-secondary,
+.uib-button.uib-flat.uib-secondary > .uib-flat-border {
+  color: var(--color-uib-secondary);
+}
+.uib-button:is(.uib-outline, .uib-ghost).uib-danger,
+.uib-button.uib-flat.uib-danger > .uib-flat-border {
+  color: var(--color-uib-error);
+}
+.uib-button:is(.uib-outline, .uib-ghost).uib-gray,
+.uib-button.uib-flat.uib-gray > .uib-flat-border {
+  color: var(--color-uib-gray);
+}
+.uib-button.uib-solid.uib-primary,
+.uib-button.uib-primary:hover:not(.uib-outline),
+.uib-button.uib-primary:hover > .uib-flat-border {
+  color: var(--color-uib-on-primary);
+}
+.uib-button.uib-solid.uib-secondary,
+.uib-button.uib-secondary:hover:not(.uib-outline),
+.uib-button.uib-secondary:hover > .uib-flat-border {
+  color: var(--color-uib-on-secondary);
+}
+.uib-button.uib-solid.uib-danger,
+.uib-button.uib-danger:hover:not(.uib-outline),
+.uib-button.uib-danger:hover > .uib-flat-border {
+  color: var(--color-uib-on-error);
+}
+.uib-button.uib-solid.uib-gray,
+.uib-button.uib-gray:hover:not(.uib-outline),
+.uib-button.uib-gray:hover > .uib-flat-border {
+  color: var(--color-uib-on-gray);
+}
+
+/* error */
+.uib-error {
+  color: var(--color-uib-error);
+  box-shadow: 0 0 5px var(--color-uib-error);
+}
+
+/* прочее */
+/* menu */
+.uib-menu.uib-primary {
+  scrollbar-color: var(--color-uib-primary) var(--color-uib-surface);
+}
+.uib-menu.uib-secondary {
+  scrollbar-color: var(--color-uib-secondary) var(--color-uib-surface);
+}
+.uib-menu.uib-gray {
+  scrollbar-color: var(--color-uib-gray) var(--color-uib-surface);
+}
+.uib-menu.uib-danger {
+  scrollbar-color: var(--color-uib-danger) var(--color-uib-surface);
+}
+.uib-menu.uib-primary.uib-solid {
+  scrollbar-color: var(--color-uib-primary) var(--color-uib-primary-50);
+}
+.uib-menu.uib-secondary.uib-solid {
+  scrollbar-color: var(--color-uib-secondary) var(--color-uib-secondary-50);
+}
+.uib-menu.uib-gray.uib-solid {
+  scrollbar-color: var(--color-uib-gray) var(--color-uib-gray-50);
+}
+.uib-menu.uib-danger.uib-solid {
+  scrollbar-color: var(--color-uib-danger) var(--color-uib-danger-50);
+}
